@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Company": {
+      "title": "Company",
+      "description": "Represents a business entity in the CRM.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Legal name of the company" },
+        "industry": { "type": "string", "description": "Market sector" },
+        "contactPerson": { "type": "string", "description": "Primary account manager/contact" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "email": { "type": "string", "format": "email", "description": "Contact email address" },
+        "status": { "type": "string", "enum": ["Lead", "Active", "Churned"], "description": "Current business relationship status" },
+        "lastVisit": { "type": "string", "description": "Date of the most recent interaction" },
+        "ownerId": { "type": "string", "description": "UID of the user who owns this record" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "industry", "ownerId", "status"]
+    },
+    "ActivityLog": {
+      "title": "Activity Log",
+      "description": "An interaction record with a specific company.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "description": "ID of the related company document" },
+        "date": { "type": "string", "description": "Date of the event (YYYY-MM-DD)" },
+        "type": { "type": "string", "enum": ["Meeting", "Call", "Email"], "description": "Communication channel" },
+        "notes": { "type": "string", "description": "Detailed summary of the interaction" },
+        "author": { "type": "string", "description": "Name of the person who logged the activity" },
+        "ownerId": { "type": "string", "description": "UID of the user who created this log" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "date", "type", "notes", "ownerId"]
+    }
+  },
+  "firestore": {
+    "/companies/{companyId}": {
+      "schema": "Company",
+      "description": "Collection of managed companies."
+    },
+    "/companies/{companyId}/activities/{activityId}": {
+      "schema": "ActivityLog",
+      "description": "Sub-collection of interaction logs per company."
+    }
+  }
+}

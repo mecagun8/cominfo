@@ -1,0 +1,6 @@
+{
+  "name": "SheetLens: Interactive Spreadsheet Viewer",
+  "description": "A high-performance Google Sheets viewer with AI-powered insights, advanced filtering, and a modern dashboard interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Data Analysis", "CSV Parsing", "Interactive Visualization"]
+}
